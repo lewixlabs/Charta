@@ -78,6 +78,9 @@
     "node-gyp": "^11.2.0",
     "typescript": "^5.8.3"
   },
+  "resolutions": {
+    "@types/node": "22.19.2"
+  },
   "dependencies": {
     "prop-types": "^15.8.1",
     "react": "^16.14.0",
