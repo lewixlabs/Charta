@@ -19,7 +19,10 @@ jobs:
       run: sudo apt install libpcsclite1 libpcsclite-dev
 
     - name: Install dependencies
-      run: yarn install
+      run: yarn install --frozen-lockfile
 
-    - name: Build app
-      run: yarn run dist
+    - name: Compile TypeScript
+      run: yarn build
+
+    - name: Package app
+      run: yarn run dist --publish never
