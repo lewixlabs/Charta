@@ -4,7 +4,8 @@ on: [push]
 jobs:
   build:
     name: Test
-    runs-on: windows-latest
+    # The bundled node-gyp needs Visual Studio 2022 to compile pcsclite.
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
@@ -13,7 +14,8 @@ jobs:
         with:
           node-version: 20.x
 
-      - name: Run install
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: install # will run `yarn install` command
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Compile TypeScript
+        run: yarn build
